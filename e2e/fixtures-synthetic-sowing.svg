@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1400" viewBox="0 0 1000 1400">
+  <rect width="1000" height="1400" fill="#fff"/>
+  <rect x="36" y="36" width="928" height="1328" rx="18" fill="#fff" stroke="#30455b" stroke-width="4"/>
+  <text x="500" y="102" text-anchor="middle" font-family="Arial, sans-serif" font-size="35" font-weight="700" fill="#17324d">SOWING DECLARATION SAMPLE</text>
+  <text x="500" y="154" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#b42318">SYNTHETIC — NOT AN OFFICIAL DECLARATION</text>
+  <line x1="80" y1="190" x2="920" y2="190" stroke="#9aa9b8" stroke-width="3"/>
+  <text x="90" y="290" font-family="Arial, sans-serif" font-size="24" fill="#5b6673">Farmer name</text>
+  <text x="90" y="346" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#202a35">Test Farmer Alpha</text>
+  <text x="90" y="450" font-family="Arial, sans-serif" font-size="24" fill="#5b6673">Crop / पीक</text>
+  <text x="90" y="506" font-family="sans-serif" font-size="32" fill="#202a35">सोयाबीन</text>
+  <text x="90" y="610" font-family="Arial, sans-serif" font-size="24" fill="#5b6673">Sown area</text>
+  <text x="90" y="666" font-family="Arial, sans-serif" font-size="32" fill="#202a35">0.80.00 H.R</text>
+  <text x="540" y="610" font-family="Arial, sans-serif" font-size="24" fill="#5b6673">Survey / Gat number</text>
+  <text x="540" y="666" font-family="Arial, sans-serif" font-size="32" fill="#202a35">101/1A</text>
+  <text x="90" y="770" font-family="Arial, sans-serif" font-size="24" fill="#5b6673">Declaration date</text>
+  <text x="90" y="826" font-family="Arial, sans-serif" font-size="32" fill="#202a35">2026-06-20</text>
+  <rect x="90" y="970" width="820" height="120" rx="12" fill="#fff4e5" stroke="#d99b37" stroke-width="2"/>
+  <text x="125" y="1040" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#754c00">Fictional values for extraction testing only.</text>
+  <text x="500" y="1300" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#6b7280">DOCHECK SYNTHETIC TEST FIXTURE</text>
+</svg>

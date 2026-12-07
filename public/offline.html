@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DocCheck offline</title>
+  <body>
+    <main>
+      <h1>DocCheck</h1>
+      <p id="offline-message">You are offline. Keep this page open or reconnect to continue.</p>
+      <p id="queue-message">Masked uploads already queued on this device will sync when you are online.</p>
+    </main>
+  </body>
+  <script>
+    const locale = document.cookie.match(/(?:^|;\s*)doccheck-locale=(en|hi|mr)(?:;|$)/)?.[1] ?? "en";
+    const copy = {
+      en: ["You are offline. Keep this page open or reconnect to continue.", "Masked uploads already queued on this device will sync when you are online."],
+      hi: ["आप ऑफलाइन हैं। जारी रखने के लिए यह पृष्ठ खुला रखें या फिर से ऑनलाइन हों।", "इस डिवाइस पर कतार में रखी मास्क की गई फ़ाइलें ऑनलाइन होने पर अपलोड होंगी।"],
+      mr: ["आपण ऑफलाइन आहात. पुढे सुरू ठेवण्यासाठी हे पृष्ठ उघडे ठेवा किंवा पुन्हा ऑनलाइन व्हा.", "या उपकरणावरील रांगेत असलेल्या मास्क केलेल्या फाइल्स ऑनलाइन झाल्यावर अपलोड होतील."]
+    };
+    document.documentElement.lang = locale;
+    document.getElementById("offline-message").textContent = copy[locale][0];
+    document.getElementById("queue-message").textContent = copy[locale][1];
+  </script>
+</html>

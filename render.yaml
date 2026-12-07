@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: doccheck-demo
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build -- --webpack
+    startCommand: npm run start:hosted
+    healthCheckPath: /login
+    envVars:
+      - key: NODE_VERSION
+        value: 22.17.1
+      - key: NEXT_TELEMETRY_DISABLED
+        value: "1"
+      - key: DOCHECK_DEMO_MODE
+        value: "true"
+      - key: DOCHECK_AI_PROVIDER
+        value: manual
+      - key: FILE_STORAGE_PROVIDER
+        value: supabase
+      - key: AUTH_TRUST_HOST
+        value: "true"
+      - key: AUTH_SECRET
+        generateValue: true
+      - key: AUTH_URL
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: FILE_ENCRYPTION_KEY
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPABASE_STORAGE_BUCKET
+        sync: false

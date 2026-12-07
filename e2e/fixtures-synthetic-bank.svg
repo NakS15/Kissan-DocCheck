@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1400" viewBox="0 0 1000 1400">
+  <rect width="1000" height="1400" fill="#fff"/>
+  <rect x="36" y="36" width="928" height="1328" rx="18" fill="#fff" stroke="#30455b" stroke-width="4"/>
+  <text x="500" y="112" text-anchor="middle" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#17324d">SYNTHETIC BANK</text>
+  <text x="500" y="166" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#b42318">PASSBOOK SAMPLE — NOT A REAL BANK RECORD</text>
+  <line x1="80" y1="204" x2="920" y2="204" stroke="#9aa9b8" stroke-width="3"/>
+  <text x="90" y="300" font-family="Arial, sans-serif" font-size="25" fill="#5b6673">Account holder</text>
+  <text x="90" y="356" font-family="Arial, sans-serif" font-size="36" font-weight="700" fill="#202a35">Test Farmer Alpha</text>
+  <text x="90" y="470" font-family="Arial, sans-serif" font-size="25" fill="#5b6673">Account number (last four only)</text>
+  <text x="90" y="526" font-family="Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="3" fill="#202a35">XXXXXXXX2001</text>
+  <text x="90" y="640" font-family="Arial, sans-serif" font-size="25" fill="#5b6673">IFSC (synthetic format-test value)</text>
+  <text x="90" y="696" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#202a35">TEST0123450</text>
+  <text x="90" y="810" font-family="Arial, sans-serif" font-size="25" fill="#5b6673">Bank</text>
+  <text x="90" y="866" font-family="Arial, sans-serif" font-size="32" fill="#202a35">Synthetic Bank 1</text>
+  <text x="90" y="970" font-family="Arial, sans-serif" font-size="25" fill="#5b6673">Branch</text>
+  <text x="90" y="1026" font-family="Arial, sans-serif" font-size="32" fill="#202a35">Sample Branch 1</text>
+  <rect x="90" y="1100" width="820" height="120" rx="12" fill="#fff4e5" stroke="#d99b37" stroke-width="2"/>
+  <text x="125" y="1170" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#754c00">Values are fictional; IFSC is for format testing only.</text>
+  <text x="500" y="1300" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#6b7280">DOCHECK SYNTHETIC TEST FIXTURE</text>
+</svg>

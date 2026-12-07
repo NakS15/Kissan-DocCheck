@@ -1,0 +1,211 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  admin
+  operator
+  farmer
+}
+
+enum CaseSeason {
+  KHARIF
+  RABI
+  SUMMER
+}
+
+enum CaseStatus {
+  OPEN
+  READY_FOR_REVIEW
+  CLOSED
+}
+
+enum DocumentType {
+  AADHAAR_MASKED
+  BANK_PASSBOOK
+  LAND_RECORD_7_12
+  PMFBY_POLICY_RECEIPT
+  SOWING_DECLARATION
+}
+
+model Organisation {
+  id        String   @id @default(cuid())
+  name      String
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+
+  users   User[]
+  farmers Farmer[]
+
+  @@map("organisations")
+}
+
+model User {
+  id             String   @id @default(cuid())
+  email          String   @unique
+  passwordHash   String
+  role           UserRole @default(operator)
+  active         Boolean  @default(true)
+  organisationId String
+  farmerId       String?
+  createdAt      DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt      DateTime @updatedAt @db.Timestamptz(3)
+
+  organisation Organisation @relation(fields: [organisationId], references: [id], onDelete: Restrict)
+  farmer       Farmer? @relation(fields: [farmerId], references: [id], onDelete: SetNull)
+  consents     ConsentRecord[]
+  auditEvents  AuditLog[]
+
+  @@index([organisationId])
+  @@map("users")
+}
+
+model Farmer {
+  id             String   @id @default(cuid())
+  displayName    String
+  village        String
+  organisationId String
+  createdAt      DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt      DateTime @updatedAt @db.Timestamptz(3)
+
+  organisation Organisation @relation(fields: [organisationId], references: [id], onDelete: Restrict)
+  cases        Case[]
+  accounts     User[]
+  consents     ConsentRecord[]
+
+  @@index([organisationId, displayName])
+  @@map("farmers")
+}
+
+model Case {
+  id         String     @id @default(cuid())
+  farmerId   String
+  season     CaseSeason
+  seasonYear Int
+  status     CaseStatus @default(OPEN)
+  lossReportStartedAt DateTime? @db.Timestamptz(3)
+  lossOccurredAt DateTime? @db.Timestamptz(3)
+  createdAt  DateTime   @default(now()) @db.Timestamptz(3)
+  updatedAt  DateTime   @updatedAt @db.Timestamptz(3)
+
+  farmer      Farmer             @relation(fields: [farmerId], references: [id], onDelete: Cascade)
+  documents   UploadedDocument[]
+  extractions ExtractionRecord[]
+  checkRuns   CheckRun[]
+
+  @@index([farmerId, seasonYear])
+  @@map("cases")
+}
+
+model UploadedDocument {
+  id         String       @id @default(cuid())
+  caseId     String
+  type       DocumentType
+  storageKey String       @unique
+  sha256     Bytes
+  uploadedAt DateTime     @default(now()) @db.Timestamptz(3)
+  purgeAfter DateTime     @db.Timestamptz(3)
+
+  case       Case              @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  extraction ExtractionRecord?
+
+  @@index([caseId, uploadedAt])
+  @@index([purgeAfter])
+  @@map("uploaded_documents")
+}
+
+model ExtractionRecord {
+  id                   String   @id @default(cuid())
+  documentId           String   @unique
+  caseId               String
+  envelopeJson         Json
+  sourceRegionsJson    Json?
+  confirmedFieldsJson  Json?
+  confirmedBy          String?
+  confirmedAt          DateTime? @db.Timestamptz(3)
+  createdAt            DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt            DateTime  @updatedAt @db.Timestamptz(3)
+
+  document UploadedDocument @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  case     Case             @relation(fields: [caseId], references: [id], onDelete: Cascade)
+
+  @@index([caseId])
+  @@map("extraction_records")
+}
+
+model CheckRun {
+  id            String   @id @default(cuid())
+  caseId        String
+  results       Json
+  configVersion String
+  lossOccurredAtSnapshot DateTime? @db.Timestamptz(3)
+  createdAt     DateTime @default(now()) @db.Timestamptz(3)
+
+  case Case @relation(fields: [caseId], references: [id], onDelete: Cascade)
+
+  @@index([caseId, createdAt])
+  @@map("check_runs")
+}
+
+model ConsentRecord {
+  id          String   @id @default(cuid())
+  farmerId    String
+  userId      String
+  purpose     String
+  consentedAt DateTime  @default(now()) @db.Timestamptz(3)
+  withdrawnAt DateTime? @db.Timestamptz(3)
+
+  farmer Farmer @relation(fields: [farmerId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@index([farmerId, consentedAt])
+  @@map("consent_records")
+}
+
+model AuditLog {
+  id             String   @id @default(cuid())
+  organisationId String
+  actorUserId    String
+  action         String
+  resourceType   String
+  resourceId     String
+  metadata       Json     @default("{}")
+  createdAt      DateTime @default(now()) @db.Timestamptz(3)
+
+  actor User @relation(fields: [actorUserId], references: [id], onDelete: Restrict)
+
+  @@index([organisationId, createdAt])
+  @@index([resourceType, resourceId, createdAt])
+  @@map("audit_logs")
+}
+
+model AiUsageLog {
+  id              String   @id @default(cuid())
+  provider        String
+  modelId         String
+  inputTokens     Int      @default(0)
+  outputTokens    Int      @default(0)
+  costMicros      BigInt   @default(0)
+  durationMs      Int      @default(0)
+  attempts        Int      @default(0)
+  outcome         String
+  createdAt       DateTime @default(now()) @db.Timestamptz(3)
+
+  @@index([createdAt])
+  @@map("ai_usage_logs")
+}
+
+model CalibrationOutcome {
+  id       String @id @default(cuid())
+  checkId  String
+  severity String
+  verdict  String
+
+  @@index([checkId, severity, verdict])
+  @@map("calibration_outcomes")
+}

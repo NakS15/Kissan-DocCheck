@@ -1,0 +1,56 @@
+{
+  "notice": "Every value is fictional. These are not official forms, valid identity records, or insurance documents.",
+  "evaluatedAt": "2026-12-06T12:00:00.000Z",
+  "lossOccurredAt": null,
+  "documents": {
+    "AADHAAR_MASKED": {
+      "name": "Test Farmer Alpha",
+      "nameLocalScript": "नमुना शेतकरी अ",
+      "aadhaarLast4": "1001"
+    },
+    "BANK_PASSBOOK": {
+      "accountHolderName": "Test Farmer Alpha",
+      "accountNumberLast4": "2001",
+      "ifsc": "TEST0123450",
+      "bankName": "Synthetic Bank 1",
+      "branch": "Sample Branch 1",
+      "ifscStatus": "pattern-only; not a real-bank verification"
+    },
+    "LAND_RECORD_7_12": {
+      "holderNames": ["Test Farmer Alpha"],
+      "surveyOrGatNumber": "101/1A",
+      "village": "नमुना गाव अ",
+      "taluka": "नमुना तालुका 1",
+      "district": "नमुना जिल्हा",
+      "areaRaw": "0.80.00 H.R",
+      "extractDate": "2026-07-15",
+      "cropsListed": ["सोयाबीन"]
+    },
+    "PMFBY_POLICY_RECEIPT": {
+      "applicationOrPolicyNumber": "SYNTHETIC-POLICY-01",
+      "farmerName": "Test Farmer Alpha Demo",
+      "insuredCrop": "Soybean",
+      "insuredAreaRaw": "0.80.00 H.R",
+      "season": "KHARIF",
+      "seasonYear": 2026,
+      "surveyOrGatNumber": "101/1A",
+      "premiumPaidPaise": 12345
+    },
+    "SOWING_DECLARATION": {
+      "farmerName": "Test Farmer Alpha",
+      "crop": "सोयाबीन",
+      "sownAreaRaw": "0.80.00 H.R",
+      "surveyOrGatNumber": "101/1A",
+      "declarationDate": "2026-06-20"
+    }
+  },
+  "expectedChecks": {
+    "NAME_ACROSS_DOCUMENTS": "HIGH (intentional policy-name suffix mismatch)",
+    "IFSC_FORMAT": "OK (syntactic format only)",
+    "SURVEY_NUMBER_MATCH": "OK",
+    "INSURED_AREA_VS_LAND_AREA": "OK",
+    "INSURED_CROP_VS_SOWN_CROP": "OK",
+    "LAND_RECORD_AGE": "OK at evaluatedAt",
+    "REPORTING_WINDOW_72H": "WARN (no event time recorded)"
+  }
+}

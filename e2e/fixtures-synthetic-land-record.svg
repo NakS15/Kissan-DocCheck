@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1400" viewBox="0 0 1000 1400">
+  <rect width="1000" height="1400" fill="#fff"/>
+  <rect x="36" y="36" width="928" height="1328" rx="18" fill="#fff" stroke="#30455b" stroke-width="4"/>
+  <text x="500" y="102" text-anchor="middle" font-family="Arial, sans-serif" font-size="35" font-weight="700" fill="#17324d">LAND RECORD DATA SAMPLE</text>
+  <text x="500" y="154" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#b42318">SYNTHETIC 7/12 — NOT A GOVERNMENT RECORD</text>
+  <line x1="80" y1="190" x2="920" y2="190" stroke="#9aa9b8" stroke-width="3"/>
+  <text x="90" y="270" font-family="Arial, sans-serif" font-size="24" fill="#5b6673">District / जिल्हा</text>
+  <text x="90" y="318" font-family="sans-serif" font-size="31" fill="#202a35">नमुना जिल्हा</text>
+  <text x="540" y="270" font-family="Arial, sans-serif" font-size="24" fill="#5b6673">Taluka / तालुका</text>
+  <text x="540" y="318" font-family="sans-serif" font-size="31" fill="#202a35">नमुना तालुका 1</text>
+  <text x="90" y="408" font-family="Arial, sans-serif" font-size="24" fill="#5b6673">Village / गाव</text>
+  <text x="90" y="456" font-family="sans-serif" font-size="31" fill="#202a35">नमुना गाव अ</text>
+  <text x="540" y="408" font-family="Arial, sans-serif" font-size="24" fill="#5b6673">Survey / Gat number</text>
+  <text x="540" y="456" font-family="Arial, sans-serif" font-size="31" fill="#202a35">101/1A</text>
+  <line x1="80" y1="510" x2="920" y2="510" stroke="#c1cad3" stroke-width="2"/>
+  <text x="90" y="584" font-family="Arial, sans-serif" font-size="24" fill="#5b6673">Holder name / खातेदाराचे नाव</text>
+  <text x="90" y="640" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#202a35">Test Farmer Alpha</text>
+  <text x="90" y="736" font-family="Arial, sans-serif" font-size="24" fill="#5b6673">Area / क्षेत्र</text>
+  <text x="90" y="792" font-family="Arial, sans-serif" font-size="32" fill="#202a35">0.80.00 H.R</text>
+  <text x="540" y="736" font-family="Arial, sans-serif" font-size="24" fill="#5b6673">Extract date / उतारा दिनांक</text>
+  <text x="540" y="792" font-family="Arial, sans-serif" font-size="32" fill="#202a35">2026-07-15</text>
+  <text x="90" y="888" font-family="Arial, sans-serif" font-size="24" fill="#5b6673">Crop listed / पीक</text>
+  <text x="90" y="944" font-family="sans-serif" font-size="32" fill="#202a35">सोयाबीन</text>
+  <rect x="90" y="1050" width="820" height="120" rx="12" fill="#fff4e5" stroke="#d99b37" stroke-width="2"/>
+  <text x="125" y="1120" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#754c00">Fictional fields for extraction testing only.</text>
+  <text x="500" y="1300" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#6b7280">DOCHECK SYNTHETIC TEST FIXTURE</text>
+</svg>

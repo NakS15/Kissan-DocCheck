@@ -1,0 +1,40 @@
+{
+  "notice": "Fictional test data only. Neither case is an official record or a real claim.",
+  "sharedExpectedValues": "synthetic-case.expected.json",
+  "evaluatedAt": "2026-12-06T12:00:00.000Z",
+  "lossOccurredAt": null,
+  "sharedImages": {
+    "AADHAAR_MASKED": "fixtures-synthetic-aadhaar.svg",
+    "BANK_PASSBOOK": "fixtures-synthetic-bank.svg",
+    "LAND_RECORD_7_12": "fixtures-synthetic-land-record.svg",
+    "SOWING_DECLARATION": "fixtures-synthetic-sowing.svg"
+  },
+  "cases": {
+    "positive": {
+      "policyImage": "fixtures-synthetic-policy-positive.svg",
+      "policyFarmerName": "Test Farmer Alpha",
+      "expectedChecks": {
+        "NAME_ACROSS_DOCUMENTS": "OK",
+        "IFSC_FORMAT": "OK",
+        "SURVEY_NUMBER_MATCH": "OK",
+        "INSURED_AREA_VS_LAND_AREA": "OK",
+        "INSURED_CROP_VS_SOWN_CROP": "OK",
+        "LAND_RECORD_AGE": "OK",
+        "REPORTING_WINDOW_72H": "WARN"
+      }
+    },
+    "negative": {
+      "policyImage": "fixtures-synthetic-policy.svg",
+      "policyFarmerName": "Test Farmer Alpha Demo",
+      "expectedChecks": {
+        "NAME_ACROSS_DOCUMENTS": "HIGH",
+        "IFSC_FORMAT": "OK",
+        "SURVEY_NUMBER_MATCH": "OK",
+        "INSURED_AREA_VS_LAND_AREA": "OK",
+        "INSURED_CROP_VS_SOWN_CROP": "OK",
+        "LAND_RECORD_AGE": "OK",
+        "REPORTING_WINDOW_72H": "WARN"
+      }
+    }
+  }
+}
