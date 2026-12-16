@@ -1,0 +1,24 @@
+name: Keep fictional-data demo awake
+
+on:
+  schedule:
+    - cron: "2,12,22,32,42,52 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Request the public login page
+        run: |
+          status=$(curl --silent --show-error --fail --max-time 100 \
+            --retry 2 --retry-delay 5 --output /dev/null --write-out '%{http_code}' \
+            https://doccheck-demo.onrender.com/login)
+          if [ "$status" != "200" ]; then
+            echo "Login page returned HTTP $status, not 200." >&2
+            exit 1
+          fi
+          echo "Login page returned HTTP 200."
